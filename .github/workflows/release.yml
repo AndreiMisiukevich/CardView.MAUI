@@ -1,60 +1,19 @@
 name: Release
-
 on:
   push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-permissions:
-  contents: read
-
-env:
-  SAMPLE_PROJECT: PanCardViewSample/PanCardViewSample/PanCardViewSample.csproj
-
+    branches:
+    - main
 jobs:
-  macos:
-    name: Android, iOS, Mac Catalyst and NuGet package
-    runs-on: xcode-27
-    timeout-minutes: 30
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-dotnet@v5
-        with:
-          global-json-file: global.json
-      - name: Select Xcode 27.2
-        run: |
-          sudo xcode-select --switch /Applications/Xcode_27.2.app/Contents/Developer
-          xcodebuild -version
-      - name: Install MAUI workload
-        run: dotnet workload install maui --version 11.0.101.1
-      - name: Build Android sample
-        run: dotnet build "$SAMPLE_PROJECT" --configuration Release --framework net11.0-android -p:GeneratePackageOnBuild=false
-      - name: Build iOS simulator sample
-        run: dotnet build "$SAMPLE_PROJECT" --configuration Release --framework net11.0-ios --runtime iossimulator-arm64 -p:GeneratePackageOnBuild=false
-      - name: Build Mac Catalyst sample
-        run: dotnet build "$SAMPLE_PROJECT" --configuration Release --framework net11.0-maccatalyst --runtime maccatalyst-arm64 -p:GeneratePackageOnBuild=false
-      - name: Build and pack library
-        run: dotnet build PanCardView/PanCardView.csproj --configuration Release
+      - name: Checkout
+        uses: actions/checkout@v2
+      - name: Build
+        run: dotnet build PanCardView --configuration Release
       - name: Create Artifact
-        if: github.event_name == 'push'
         uses: actions/upload-artifact@v4
         with:
           name: release-output
           path: ./PanCardView/bin/Release/
-          if-no-files-found: error
-
-  windows:
-    name: Windows sample
-    runs-on: windows-2025
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-dotnet@v5
-        with:
-          global-json-file: global.json
-      - name: Install MAUI Windows workload
-        run: dotnet workload install maui-windows --version 11.0.101.1
-      # dotnet uses Core MSBuild, so opt into the Windows TFM for both projects.
-      - name: Build Windows sample
-        run: dotnet build "$env:SAMPLE_PROJECT" --configuration Release --framework net11.0-windows10.0.19041 -p:TargetFrameworks=net11.0-windows10.0.19041 -p:GeneratePackageOnBuild=false

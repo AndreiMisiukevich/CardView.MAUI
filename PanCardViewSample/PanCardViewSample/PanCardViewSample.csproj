@@ -6,7 +6,6 @@
 		<OutputType>Exe</OutputType>
 		<RootNamespace>PanCardViewSample</RootNamespace>
 		<UseMaui>true</UseMaui>
-		<MauiVersion>11.0.20</MauiVersion>
 		<SingleProject>true</SingleProject>
 		<ImplicitUsings>enable</ImplicitUsings>
 
