@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net10.0;net10.0-ios;net10.0-android;net10.0-maccatalyst</TargetFrameworks>
-		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows')) and '$(MSBuildRuntimeType)' == 'Full'">$(TargetFrameworks);net10.0-windows10.0.19041</TargetFrameworks>
+		<TargetFrameworks>net11.0;net11.0-ios;net11.0-android;net11.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows')) and '$(MSBuildRuntimeType)' == 'Full'">$(TargetFrameworks);net11.0-windows10.0.19041</TargetFrameworks>
 		<UseMaui>true</UseMaui>
 		<SingleProject>true</SingleProject>
 		<ImplicitUsings>enable</ImplicitUsings>
@@ -11,8 +11,8 @@
 		<_MauiDoNotConfigureTrimAnalyzer>true</_MauiDoNotConfigureTrimAnalyzer>
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">17.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
 	</PropertyGroup>
@@ -24,16 +24,16 @@
 	    <Owners>Andrei Misiukevich</Owners>
 	    <Company>Andrei Misiukevich</Company>
 	    <NeutralLanguage>en</NeutralLanguage>
-	    <Product>CardsView.Maui (net10.0)</Product>
+	    <Product>CardsView.Maui (net11.0)</Product>
 	    <Copyright>© Andrei Misiukevich. All rights reserved.</Copyright>
 	    <PackageLicenseExpression>MIT</PackageLicenseExpression>
 	    <PackageProjectUrl>https://github.com/AndreiMisiukevich/CardView.MAUI</PackageProjectUrl>
 	    <RepositoryUrl>https://github.com/AndreiMisiukevich/CardView.MAUI</RepositoryUrl>
-	    <PackageReleaseNotes>NativeAOT and trimming compatibility improvements.</PackageReleaseNotes>
+	    <PackageReleaseNotes>Updated to .NET 11. Minimum platform versions are Android API 24, iOS 15.0, and Mac Catalyst 17.0.</PackageReleaseNotes>
 	    <Title>CardsView.Maui</Title>
 	    <Description>This package allows to create classic CarouselView, CoverFlowView, CardsView and CubeView.</Description>
 	    <PackageIcon>icon.png</PackageIcon>
-	    <Version>1.3.0</Version>
+	    <Version>1.4.0</Version>
 	    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
 	    <PackageTags>carouselview, cardsview, coverflowview, carousel view, cards view, maui, dotnet, carousel, card, cards, cardview, swipeview, swiperview, swipe, tinder swiper, coverflow, cubeView, cube, tabsView, tabView, tabControl, tabsControl, tabs, tab</PackageTags>
 	    <Configurations>Debug;Release</Configurations>
@@ -47,7 +47,7 @@
   		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
   	</PropertyGroup>
 
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0-ios|AnyCPU'">
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net11.0-ios|AnyCPU'">
 	  <CreatePackage>false</CreatePackage>
 	</PropertyGroup>
 	<ItemGroup>
